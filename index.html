@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola 3D Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: block;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            min-height: 300vh;
+        }
+
+        .section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .section:nth-child(1) {
+            background: linear-gradient(135deg, rgba(220, 20, 20, 0.3) 0%, rgba(0, 0, 0, 0.8) 100%);
+        }
+
+        .section:nth-child(2) {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(220, 20, 20, 0.3) 100%);
+        }
+
+        .section:nth-child(3) {
+            background: linear-gradient(135deg, rgba(220, 20, 20, 0.2) 0%, rgba(0, 0, 0, 0.9) 100%);
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 20px 60px rgba(220, 20, 20, 0.5);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #ccc;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.8;
+            color: #aaa;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: #fff;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            margin-top: 40px;
+            padding: 15px 50px;
+            background: #DC1414;
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background: #fff;
+            color: #DC1414;
+            transform: scale(1.05);
+        }
+
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            text-align: center;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid rgba(220, 20, 20, 0.3);
+            border-top: 4px solid #DC1414;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="loading active" id="loading">
+        <div class="spinner"></div>
+        <p style="margin-top: 20px; color: #DC1414;">Loading Experience...</p>
+    </div>
+
+    <div class="content">
+        <section class="section">
+            <h1>COCA-COLA</h1>
+            <p class="subtitle">Taste the Moment</p>
+            <p class="description">Experience the iconic taste that has inspired moments of happiness for over a century.</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="section">
+            <h1>REFRESH</h1>
+            <p class="subtitle">Every Sip Counts</p>
+            <p class="description">Crisp, cold, and refreshing. Perfect for every moment, every occasion, every celebration.</p>
+        </section>
+
+        <section class="section">
+            <h1>JOIN THE MOVEMENT</h1>
+            <p class="subtitle">Open Happiness</p>
+            <p class="description">Be part of a global community celebrating life's moments.</p>
+            <button class="cta-button">Discover More</button>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
